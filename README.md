@@ -142,11 +142,11 @@ Copy `.env.example` to `.env` and fill in tokens. `.env` is gitignored and copie
 
 ### Clean VM validation
 
-Validated on a fresh Debian 13 Lima VM with `./bootstrap.sh --no-secrets --profile core`:
+Validated on a fresh Debian 13 Lima VM and on the Grok Bot macOS 26.6.2 Apple Virtual Machine with `./bootstrap.sh --no-secrets --profile core`:
 
 - Tools: `git`, `curl`, `jq`, `rg`, `python3`, `uv`, `node`, `npm`, `claude`, `codex`, `skillwatch`
 - MCP: 7 servers rendered into 6 client configs (Cursor, Claude, mcpx, Devin, Codex, Grok)
-- Agents: 643 Claude skill links, 702 shared skill directories, custom tools `peer`, `freecode`, `mcpx`, `skillwatch` linked
+- Agents: 630 Claude skill links, 700 shared skill directories on macOS; 643 links and 702 directories on Debian; custom tools `peer`, `freecode`, `mcpx`, `skillwatch` linked
 - Red/green checks: removing `codex` fails `check-tools`, removing `exa` fails `check-mcp`, removing `peer` fails `check-agents`; restoring each returns `verify: all checks passed`
 
 ## Golden image
