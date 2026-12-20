@@ -24,7 +24,7 @@ cp .env.example .env
 
 ## Configuration
 
-Copy `.env.example` to `.env` and fill in tokens. `.env` is gitignored and copied to `~/agent-config/.env` with mode 600. With no `.env`, pass `--no-secrets` to render empty placeholders.
+Copy `.env.example` to `.env` and fill in tokens. `.env` is gitignored and copied to `~/agent-config/.env` with mode 600. With no `.env`, pass `--no-secrets` to render empty placeholders. The private `agent-config` repo clones with an authenticated `gh` session or `GITHUB_PERSONAL_ACCESS_TOKEN`; pass `--agent-config-src DIR` to copy a local checkout.
 
 Useful flags:
 
