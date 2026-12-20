@@ -1,0 +1,42 @@
+{
+  "exa": {
+    "transport": "http",
+    "url": "https://mcp.exa.ai/mcp",
+    "required": true
+  },
+  "parallel": {
+    "transport": "http",
+    "url": "https://search.parallel.ai/mcp",
+    "required": false
+  },
+  "firecrawl": {
+    "transport": "http",
+    "url": "https://mcp.firecrawl.dev/v2/mcp",
+    "required": false
+  },
+  "context7": {
+    "transport": "http",
+    "url": "https://mcp.context7.com/mcp",
+    "required": false
+  },
+  "tinyfish": {
+    "transport": "http",
+    "url": "https://agent.tinyfish.ai/mcp",
+    "required": false
+  },
+  "github": {
+    "transport": "stdio",
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-github"],
+    "env": {
+      "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+    },
+    "required": false
+  },
+  "scrapling": {
+    "transport": "stdio",
+    "command": "uvx",
+    "args": ["--from", "scrapling", "scrapling", "mcp"],
+    "required": false
+  }
+}

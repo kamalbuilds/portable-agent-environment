@@ -1,0 +1,29 @@
+# Portable Agent Environment manifest.
+# Machine-readable pins live in manifest/versions.env and mcp/servers.json.
+name: portable-agent-environment
+version: 0.1.0
+profiles:
+  core:
+    - system
+    - node
+    - uv
+    - claude
+    - codex
+    - agent-config
+    - mcp
+    - verification
+  full:
+    - core
+    - opencode
+    - devin
+    - grok
+    - ocu
+layers:
+  system: system/install.sh
+  binaries: binaries/install-tools.sh
+  agent_config: https://github.com/kamalbuilds/agent-config.git
+  mcp: mcp/servers.json
+  mcp_renderer: mcp/render.py
+  verification: verification/run-all.sh
+  persistence: persistence/sync.sh
+  plugin: plugins/plugin.json

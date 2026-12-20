@@ -1,0 +1,8 @@
+{
+  "name": "portable-agent-environment",
+  "version": "0.1.0",
+  "description": "Portable agent configuration bundle for fresh macOS and Linux VMs",
+  "skills": ["skills"],
+  "mcp": "mcp.json",
+  "homepage": "https://github.com/kamalbuilds/portable-agent-environment"
+}

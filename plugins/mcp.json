@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "exa": {"url": "https://mcp.exa.ai/mcp"},
+    "parallel": {"url": "https://search.parallel.ai/mcp"},
+    "firecrawl": {"url": "https://mcp.firecrawl.dev/v2/mcp"},
+    "context7": {"url": "https://mcp.context7.com/mcp"},
+    "tinyfish": {"url": "https://agent.tinyfish.ai/mcp"},
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {"GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"}
+    },
+    "scrapling": {
+      "command": "uvx",
+      "args": ["--from", "scrapling", "scrapling", "mcp"]
+    }
+  }
+}
