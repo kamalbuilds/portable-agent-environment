@@ -77,6 +77,8 @@ cp .env.example .env
 
 Skills are not static. `skillwatch` is a local Go binary that scans your skill store, reads git history, and shows how the skill library is evolving right now. It also records local snapshots so you can see changes made since the last run.
 
+<p align="center"><img src="assets/skillwatch-card.png" alt="skillwatch terminal output" width="720"></p>
+
 ```sh
 skillwatch --repo ~/agent-config
 skillwatch --repo ~/agent-config --watch --interval 2s
