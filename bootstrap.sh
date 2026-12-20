@@ -38,6 +38,13 @@ if [ "$VERIFY" = 1 ]; then
   exec bash "$ROOT/verification/run-all.sh" --profile "$PROFILE"
 fi
 
+if [ -f "$ROOT/.env" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  . "$ROOT/.env"
+  set +a
+fi
+
 if [ "$DRY" = 1 ]; then
   echo "would run system/install.sh"
   echo "would run binaries/install-tools.sh --profile $PROFILE"
@@ -98,7 +105,12 @@ ensure_agent_config
 if [ -f "$ROOT/.env" ]; then
   install -m 600 "$ROOT/.env" "$AGENT_CONFIG_DIR/.env"
   echo "  ok   copied .env into agent-config (mode 600)"
-elif [ ! -f "$AGENT_CONFIG_DIR/.env" ]; then
+elif [ -f "$AGENT_CONFIG_DIR/.env" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  . "$AGENT_CONFIG_DIR/.env"
+  set +a
+else
   NO_SECRETS=1
   echo "  note no .env found; rendering with AGENT_NO_SECRETS=1"
 fi
