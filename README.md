@@ -54,10 +54,11 @@ Validated on a fresh Debian 13 Lima VM with `./bootstrap.sh --no-secrets --profi
 
 ## Golden image
 
-After verification, snapshot the clean VM as a reusable base image and keep only configuration, secrets and persistent memory outside it:
+After verification, clone the clean VM as a reusable base instance and keep only configuration, secrets and persistent memory outside it:
 
 ```sh
-./golden/snapshot.sh portable-agent-test verified-2026-12-20
+./golden/snapshot.sh portable-agent-test portable-agent-golden-2026-12-20
+limactl start portable-agent-golden-2026-12-20
 ```
 
 ## Persistence
