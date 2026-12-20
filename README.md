@@ -68,7 +68,7 @@ cp .env.example .env
 | Runtimes | Pinned tarball / installer | Node, npm, uv, Python tooling |
 | Agent CLIs | npm and platform casks | Claude Code, Codex; full profile adds OpenCode, Devin, Grok, OCU |
 | Skills and rules | `kamalbuilds/agent-config` | 700+ shared skills, Claude skills, rules, agents, hooks, commands |
-| Custom tools | `agent-config/bin` | `peer`, `freecode`, `mcpx`, `skill`, `xsignals`, `gtm`, `quota` and more |
+| Custom tools | `agent-config/bin` | `peer`, `freecode`, `mcpx`, `skill`, `research-lane`, `tier-route`, `xsignals`, `gtm` and more |
 | MCP servers | `mcp/servers.json` | Rendered into Cursor, Claude, Codex, Grok, Devin and mcpx |
 | Evolution watcher | `skills-watch` Go binary | `skillwatch` live skill timeline and local snapshot diffs |
 | Persistence | `persistence/sync.sh` | Memory directories archived and restored without credentials |
