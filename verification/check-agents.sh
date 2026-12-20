@@ -37,7 +37,7 @@ if [ -d "$HOME/.claude/skills" ]; then
   if [ "$broken" -eq 0 ]; then ok "claude skill links resolve"; else bad "broken claude skill links: $broken"; fi
 fi
 if [ -d "$HOME/.agents/skills" ]; then
-  count=$(find "$HOME/.agents/skills" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')
+  count=$(find -L "$HOME/.agents/skills" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')
   if [ "$count" -ge 100 ]; then ok "shared skill dirs: $count"; else bad "shared skill dirs too few: $count"; fi
 fi
 if [ "$FAILED" -gt 0 ]; then

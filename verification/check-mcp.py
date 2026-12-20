@@ -26,6 +26,8 @@ TOML_TARGETS = [HOME / ".codex" / "config.toml", HOME / ".grok" / "config.toml"]
 
 def json_servers(path):
     data = json.loads(path.read_text(encoding="utf-8"))
+    if path.parent.name == "mcpx":
+        return set(data.keys()) if isinstance(data, dict) else set()
     return set((data.get("mcpServers") or {}).keys())
 
 

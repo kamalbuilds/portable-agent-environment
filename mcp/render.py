@@ -91,7 +91,11 @@ def render_json_client(path, servers, flavor, preserve=False):
                 data = {}
         except (ValueError, OSError):
             data = {}
-    data["mcpServers"] = {name: client_entry(cfg, flavor) for name, cfg in servers.items()}
+    rendered = {name: client_entry(cfg, flavor) for name, cfg in servers.items()}
+    if flavor == "mcpx":
+        data = rendered
+    else:
+        data["mcpServers"] = rendered
     atomic_write(path, json.dumps(data, indent=2, sort_keys=True) + "\n", 0o600)
 
 
