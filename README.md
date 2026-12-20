@@ -43,6 +43,23 @@ Useful flags:
 - `verification/check-mcp.py`: every client config parses and carries the required MCP servers
 - `verification/check-agents.sh`: config links exist, skills resolve, custom tools are linked
 
+### Clean VM validation
+
+Validated on a fresh Debian 13 Lima VM with `./bootstrap.sh --no-secrets --profile core`:
+
+- Tools: `git`, `curl`, `jq`, `rg`, `python3`, `uv`, `node`, `npm`, `claude`, `codex`
+- MCP: 7 servers rendered into 6 client configs (Cursor, Claude, mcpx, Devin, Codex, Grok)
+- Agents: 643 Claude skill links, 702 shared skill directories, custom tools `peer`, `freecode`, `mcpx` linked
+- Red/green checks: removing `codex` fails `check-tools`, removing `exa` fails `check-mcp`, removing `peer` fails `check-agents`; restoring each returns `verify: all checks passed`
+
+## Golden image
+
+After verification, snapshot the clean VM as a reusable base image and keep only configuration, secrets and persistent memory outside it:
+
+```sh
+./golden/snapshot.sh portable-agent-test verified-2026-12-20
+```
+
 ## Persistence
 
 ```sh
