@@ -115,9 +115,26 @@ install_macos_cask() {
   brew install --cask "$cask" || echo "  WARN brew cask $cask failed" >&2
 }
 
+install_skillwatch() {
+  local os arch src
+  case "$(uname -s)" in Darwin) os=darwin ;; Linux) os=linux ;; *) os=unsupported ;; esac
+  case "$(uname -m)" in arm64|aarch64) arch=arm64 ;; x86_64|amd64) arch=amd64 ;; *) arch=unsupported ;; esac
+  src="$ROOT/bin/skillwatch-${os}-${arch}"
+  if [ -x "$src" ]; then
+    ln -sfn "$src" "$HOME/.local/bin/skillwatch"
+    echo "  ok   skillwatch -> $src"
+  elif command -v go >/dev/null 2>&1 && [ -d "$ROOT/skills-watch" ]; then
+    (cd "$ROOT/skills-watch" && go build -o "$HOME/.local/bin/skillwatch" .)
+    echo "  ok   skillwatch built with go"
+  else
+    echo "  WARN skillwatch binary unavailable for ${os}-${arch}" >&2
+  fi
+}
+
 echo "tools: profile=$PROFILE"
 install_node
 install_uv
+install_skillwatch
 install_npm_cli claude "@anthropic-ai/claude-code" "$CLAUDE_CODE_VERSION"
 install_npm_cli codex "@openai/codex" "$CODEX_VERSION"
 if [ "$PROFILE" = "full" ]; then

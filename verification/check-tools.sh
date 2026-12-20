@@ -7,7 +7,7 @@ while [ $# -gt 0 ]; do
   case "$1" in --profile) PROFILE="${2:-core}"; shift 2 ;; *) shift ;; esac
 done
 
-REQUIRED=(git curl jq rg python3 uv node npm claude codex)
+REQUIRED=(git curl jq rg python3 uv node npm claude codex skillwatch)
 if [ "$PROFILE" = "full" ]; then
   REQUIRED+=(gh opencode)
 fi

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+<rect width="72" height="72" rx="18" fill="#F6F8FA"/>
+<rect x="1" y="1" width="70" height="70" rx="17" fill="none" stroke="#D0D7DE" stroke-width="2"/>
+<g transform="translate(16 16) scale(1.6667)" fill="#000000"><title>OpenCode</title><path d="M22 24H2V0h20zM17 4.8H7v14.4h10z"/></g>
+</svg>
